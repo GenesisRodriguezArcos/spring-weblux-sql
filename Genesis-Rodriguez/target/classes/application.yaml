@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: spring-webflux-sql
+
+  r2dbc:
+    url: r2dbc:postgresql://neondb_owner:npg_XRcY3MmzP2La@ep-soft-cell-acm9jqsu-pooler.sa-east-1.aws.neon.tech/genesis_rodriguezarcos_34?sslmode=require
+    username: neondb_owner
+    password: npg_XRcY3MmzP2La
+    pool:
+      enabled: true
+      initial-size: 5
+      max-size: 20
+      max-idle-time: 30m
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  datasource:
+    url: r2dbc:postgresql://neondb_owner:npg_XRcY3MmzP2La@ep-soft-cell-acm9jqsu-pooler.sa-east-1.aws.neon.tech/genesis_rodriguezarcos_34?sslmode=require
+    password: npg_XRcY3MmzP2La
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.springframework.data.r2dbc: DEBUG
+    org.springframework.web.reactive: DEBUG
+    io.r2dbc.postgresql: DEBUG
